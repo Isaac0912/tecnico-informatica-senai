@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vida Verde | Página de prática de CSS</title>
+
+  <!--
+    ============================================================
+    PÁGINA DE PRÁTICA: CSS (Capítulos 1 e 2)
+    ============================================================
+    Esta página NÃO tem nenhum CSS. Toda a estilização deve ser
+    feita por você no arquivo css/estilo.css (crie a pasta "css"
+    ao lado deste arquivo).
+
+    Os comentários marcados com "PRATIQUE" indicam o que pode ser
+    estilizado em cada trecho. Você pode apagá-los depois.
+
+    Dica: deixe as DevTools abertas (F12) para inspecionar.
+  -->
+
+  <!-- Capítulo 1, seção 1.1: CSS externo (o arquivo precisa existir) -->
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CABEÇALHO E MENU
+       PRATIQUE (Cap. 1): seletores descendentes (nav a), filho
+       direto (ul > li), :first-child, :last-child, atributos
+       ([target="_blank"], [href^="https"], [href$=".pdf"]).
+       PRATIQUE (Cap. 2): list-style, cores, text-decoration,
+       bordas, outline no foco.
+       ============================================================ -->
+  <header id="topo" class="topo">
+    <a class="logo" href="index.html">Vida Verde</a>
+
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#tipografia">Tipografia</a></li>
+        <li><a href="#cores">Cores</a></li>
+        <li><a href="#bordas">Bordas</a></li>
+        <li><a href="#fundos">Fundos</a></li>
+        <li><a href="https://developer.mozilla.org/pt-BR/docs/Learn/CSS" target="_blank" rel="noopener noreferrer">MDN (nova aba)</a></li>
+        <li><a href="material/guia-de-plantio.pdf">Guia em PDF</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         HERO (seção de abertura)
+         PRATIQUE (Cap. 2): background-image, gradiente escuro por
+         cima, background-size: cover, min-height, texto centralizado
+         e contraste.
+         ============================================================ -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <h1 id="titulo-hero">Vida Verde: cultivando um mundo melhor</h1>
+      <p class="destaque">Uma ONG dedicada à educação ambiental, ao plantio de árvores e à agricultura urbana.</p>
+      <a class="botao" href="#sobre">Conheça o projeto</a>
+    </section>
+
+    <!-- ============================================================
+         AVISO E SOBRE
+         PRATIQUE (Cap. 1): seletor de id (#aviso), classes, h2 + p,
+         h2 ~ p, p:not(.destaque), herança, cascata e especificidade.
+         PRATIQUE (Cap. 2): ::first-line, ::first-letter, line-height,
+         max-width em "ch", text-align.
+         ============================================================ -->
+    <p id="aviso" class="destaque">
+      Aviso: as inscrições para a oficina de compostagem terminam sexta-feira.
+    </p>
+
+    <section id="sobre">
+      <h2>Sobre a Vida Verde</h2>
+      <p class="destaque">Nascemos em 2015, a partir de um grupo de vizinhos que transformou um terreno abandonado em uma horta comunitária.</p>
+      <p>Hoje, a Vida Verde reúne mais de 300 voluntários e já plantou mais de 12 mil árvores em escolas, praças e áreas de recuperação ambiental. Nosso trabalho é guiado por três princípios: educação, participação e cuidado com o território. Cada ação nasce da conversa com a comunidade e é acompanhada de perto por especialistas.</p>
+      <p>Além do plantio, oferecemos oficinas gratuitas de compostagem, hortas em pequenos espaços e reaproveitamento de água da chuva. As atividades são abertas a todas as idades e não exigem experiência prévia.</p>
+      <p class="destaque">Participe: toda ajuda, grande ou pequena, faz diferença.</p>
+
+      <h3>Nossos valores</h3>
+      <ul class="valores">
+        <li>Educação ambiental</li>
+        <li>Participação da comunidade</li>
+        <li>Transparência</li>
+        <li>Cuidado com o território</li>
+        <li>Respeito à diversidade</li>
+      </ul>
+
+      <blockquote class="citacao">
+        <p>A melhor época para plantar uma árvore foi há vinte anos. A segunda melhor é agora.</p>
+        <footer>Provérbio popular</footer>
+      </blockquote>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================
+         BOX MODEL
+         PRATIQUE (Cap. 1): width, padding, border, margin,
+         box-sizing: border-box, margin: 0 auto, colapso de margens,
+         display (block, inline, inline-block), overflow, max-width,
+         min-height. Meça tudo no diagrama do box model das DevTools.
+         ============================================================ -->
+    <section id="box-model">
+      <h2>Laboratório do box model</h2>
+
+      <h3>1) Medindo uma caixa</h3>
+      <div class="caixa-teste" id="principal">
+        <p class="texto">Esta caixa serve para medir width, padding, border e margin.</p>
+      </div>
+
+      <h3>2) Colapso de margens</h3>
+      <div class="caixa-a">Caixa A (margin-bottom)</div>
+      <div class="caixa-b">Caixa B (margin-top)</div>
+
+      <h3>3) Block, inline e inline-block</h3>
+      <p>
+        Este texto contém um <span class="marca">elemento inline</span> no meio da frase,
+        um <a class="botao" href="#box-model">link-botão</a> que pode virar inline-block
+        e um <strong>trecho em negrito</strong>.
+      </p>
+      <div class="bloco">Elemento de bloco (div)</div>
+      <div class="bloco">Outro elemento de bloco (div)</div>
+
+      <h3>4) Transbordamento (overflow)</h3>
+      <div class="caixa-rolagem">
+        <p>Esta caixa terá altura limitada. Quando o conteúdo for maior do que a caixa, é preciso decidir o que fazer: mostrar tudo, cortar ou criar uma barra de rolagem. Escreva mais texto aqui dentro para testar. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.</p>
+      </div>
+
+      <h3>5) Cartão de perfil (desafio do Capítulo 1)</h3>
+      <article class="card card-perfil">
+        <img class="foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23b0bec5'/%3E%3Ctext x='200' y='215' font-size='40' text-anchor='middle' fill='%2337474f'%3EFoto%3C/text%3E%3C/svg%3E" alt="Foto de exemplo de uma voluntária">
+        <h3 class="titulo">Marina Souza</h3>
+        <p class="descricao">Coordenadora de plantios e voluntária desde 2016.</p>
+        <a class="botao" href="#box-model">Ver perfil</a>
+      </article>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================
+         TIPOGRAFIA E TEXTO
+         PRATIQUE (Cap. 2): font-family (pilha de fontes), font-size
+         (rem), font-weight, font-style, line-height, letter-spacing,
+         text-align, text-transform, text-indent, text-shadow,
+         text-overflow: ellipsis, famílias serif, sans-serif e monospace.
+         ============================================================ -->
+    <section id="tipografia">
+      <h2>Tipografia e texto</h2>
+
+      <h3>Escala de títulos</h3>
+      <h1>Título nível 1</h1>
+      <h2>Título nível 2</h2>
+      <h3>Título nível 3</h3>
+      <h4>Título nível 4</h4>
+      <p>Parágrafo comum.</p>
+      <p><small>Texto pequeno (small), para notas e legendas.</small></p>
+
+      <h3>Famílias de fontes</h3>
+      <p class="fonte-serif">Fonte com serifa (serif): "O jardim é um espelho da paciência."</p>
+      <p class="fonte-sans">Fonte sem serifa (sans-serif): "O jardim é um espelho da paciência."</p>
+      <p class="fonte-mono">Fonte monoespaçada (monospace): "O jardim é um espelho da paciência."</p>
+      <p>Exemplo de código no texto: use <code>font-family</code> com uma pilha de fontes.</p>
+
+      <h3>Estilos de texto</h3>
+      <p class="alinhado-esquerda">Texto alinhado à esquerda (padrão).</p>
+      <p class="alinhado-centro">Texto centralizado.</p>
+      <p class="alinhado-direita">Texto alinhado à direita.</p>
+      <p class="alinhado-justificado">Texto justificado: este parágrafo é longo de propósito para que seja possível observar o espaçamento irregular entre as palavras que o alinhamento justificado pode causar, principalmente em telas estreitas.</p>
+      <p class="maiusculas">texto em maiúsculas com letter-spacing</p>
+      <p class="recuo">Texto com recuo na primeira linha (text-indent). Este parágrafo precisa de mais de uma linha para que o recuo apareça apenas na primeira delas, então continue lendo até aqui.</p>
+      <p class="sombra">Texto com sombra (text-shadow)</p>
+      <p class="reticencias">Este texto é muito longo para caber em uma única linha e deve terminar com reticências quando for cortado por text-overflow.</p>
+
+      <h3>Links, ênfases e abreviações</h3>
+      <p>
+        Leia o <a href="material/guia-de-plantio.pdf">guia de plantio (PDF)</a>,
+        visite o <a href="https://pt.wikipedia.org/wiki/Compostagem" target="_blank" rel="noopener noreferrer">artigo sobre compostagem</a>
+        ou fale conosco em <a href="mailto:contato@vidaverde.example">contato@vidaverde.example</a>.
+        A <abbr title="Organização Não Governamental">ONG</abbr> atende de <em>segunda a sexta</em>.
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================
+         CORES E CONTRASTE
+         PRATIQUE (Cap. 2): nome, HEX, RGB, HSL, transparência,
+         variáveis CSS em :root, razão de contraste (mínimo 4,5:1).
+         Teste as combinações no seletor de cor das DevTools.
+         ============================================================ -->
+    <section id="cores">
+      <h2>Cores e contraste</h2>
+
+      <h3>Formatos de cor</h3>
+      <ul class="formatos-cor">
+        <li class="cor-nome">Cor por nome (ex.: tomato)</li>
+        <li class="cor-hex">Cor em hexadecimal (ex.: #2e7d32)</li>
+        <li class="cor-rgb">Cor em RGB (ex.: rgb(46 125 50))</li>
+        <li class="cor-hsl">Cor em HSL (ex.: hsl(123 46% 34%))</li>
+        <li class="cor-alfa">Cor com transparência (ex.: rgba(46, 125, 50, 0.5))</li>
+      </ul>
+
+      <h3>Paleta com variações (HSL)</h3>
+      <div class="paleta">
+        <div class="amostra amostra-clara">Clara</div>
+        <div class="amostra amostra-base">Base</div>
+        <div class="amostra amostra-escura">Escura</div>
+      </div>
+
+      <h3>Teste de contraste</h3>
+      <div class="contraste">
+        <p class="contraste-1">Combinação 1: texto e fundo à sua escolha</p>
+        <p class="contraste-2">Combinação 2: texto e fundo à sua escolha</p>
+        <p class="contraste-3">Combinação 3: texto e fundo à sua escolha</p>
+        <p class="contraste-4">Combinação 4 (tente uma combinação ruim): texto e fundo</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================
+         LINHAS, BORDAS E SOMBRAS
+         PRATIQUE (Cap. 2): border, border-style, border-radius,
+         outline e outline-offset (foco), hr, box-shadow, estilo de
+         tabelas (border-collapse, zebrado, cabeçalho colorido).
+         ============================================================ -->
+    <section id="bordas">
+      <h2>Linhas, bordas e sombras</h2>
+
+      <h3>Estilos de borda</h3>
+      <div class="borda borda-solida">solid</div>
+      <div class="borda borda-tracejada">dashed</div>
+      <div class="borda borda-pontilhada">dotted</div>
+      <div class="borda borda-dupla">double</div>
+
+      <h3>Cantos arredondados</h3>
+      <div class="formas">
+        <div class="forma forma-arredondada">8px</div>
+        <div class="forma forma-circulo">50%</div>
+        <div class="forma forma-pilula">Pílula</div>
+        <div class="forma forma-aba">Aba</div>
+      </div>
+
+      <h3>Cartões com sombra</h3>
+      <div class="cartoes">
+        <article class="card">
+          <h3 class="titulo">Plantio comunitário</h3>
+          <p>Mutirões mensais em praças e escolas da cidade.</p>
+        </article>
+        <article class="card card-destaque">
+          <h3 class="titulo">Oficina de compostagem</h3>
+          <p>Aprenda a transformar resíduos em adubo (cartão com destaque lateral).</p>
+        </article>
+        <article class="card">
+          <h3 class="titulo">Horta em casa</h3>
+          <p>Cultive temperos e hortaliças em pequenos espaços.</p>
+        </article>
+      </div>
+
+      <h3>Foco visível (outline)</h3>
+      <p>Use a tecla <kbd>Tab</kbd> para navegar entre os elementos abaixo e estilize o foco.</p>
+      <p>
+        <a href="#bordas">Link focável</a>
+        <button type="button" class="botao">Botão focável</button>
+      </p>
+
+      <h3>Tabela da programação</h3>
+      <table class="tabela">
+        <caption>Programação de oficinas do mês</caption>
+        <thead>
+          <tr>
+            <th scope="col">Oficina</th>
+            <th scope="col">Dia</th>
+            <th scope="col">Horário</th>
+            <th scope="col">Vagas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Compostagem</td>
+            <td>Terça</td>
+            <td>19h</td>
+            <td>20</td>
+          </tr>
+          <tr>
+            <td>Horta em casa</td>
+            <td>Quarta</td>
+            <td>18h30</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>Água da chuva</td>
+            <td>Quinta</td>
+            <td>19h</td>
+            <td>25</td>
+          </tr>
+          <tr>
+            <td>Poda e mudas</td>
+            <td>Sábado</td>
+            <td>9h</td>
+            <td>30</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================
+         FUNDOS E IMAGENS
+         PRATIQUE (Cap. 2): background-color, background-image,
+         linear-gradient, radial-gradient, background-size (cover e
+         contain), opacity x rgba, object-fit.
+         ============================================================ -->
+    <section id="fundos">
+      <h2>Fundos e imagens</h2>
+
+      <h3>Fundos de cor e gradiente</h3>
+      <div class="faixa faixa-cor">Fundo de cor sólida</div>
+      <div class="faixa faixa-linear">Gradiente linear</div>
+      <div class="faixa faixa-radial">Gradiente radial</div>
+
+      <h3>Imagem de fundo com texto</h3>
+      <div class="faixa faixa-imagem">
+        <p>Texto sobre uma imagem de fundo (use um gradiente escuro por cima para melhorar o contraste).</p>
+      </div>
+
+      <h3>Opacidade: opacity x rgba</h3>
+      <div class="comparar-opacidade">
+        <div class="painel painel-opacity">Elemento inteiro com opacity</div>
+        <div class="painel painel-rgba">Somente o fundo com rgba</div>
+      </div>
+
+      <h3>Imagens com object-fit</h3>
+      <div class="galeria">
+        <img class="foto foto-1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%2381c784'/%3E%3Ctext x='400' y='215' font-size='48' text-anchor='middle' fill='%231b5e20'%3E800 x 400%3C/text%3E%3C/svg%3E" alt="Imagem de exemplo, larga">
+        <img class="foto foto-2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='800'%3E%3Crect width='400' height='800' fill='%2390caf9'/%3E%3Ctext x='200' y='415' font-size='48' text-anchor='middle' fill='%230d47a1'%3E400 x 800%3C/text%3E%3C/svg%3E" alt="Imagem de exemplo, alta">
+        <img class="foto foto-3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='600' height='600' fill='%23ffcc80'/%3E%3Ctext x='300' y='315' font-size='48' text-anchor='middle' fill='%23e65100'%3E600 x 600%3C/text%3E%3C/svg%3E" alt="Imagem de exemplo, quadrada">
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ============================================================
+         FORMULÁRIO
+         PRATIQUE (Cap. 1 e 2): seletores de atributo
+         (input[type="email"]), bordas, outline e fundos nos campos.
+         O estilo completo de formulários será estudado no Capítulo 3.
+         ============================================================ -->
+    <section id="contato">
+      <h2>Fale conosco</h2>
+      <form class="formulario" action="#" method="get">
+        <fieldset>
+          <legend>Seus dados</legend>
+
+          <p>
+            <label for="nome">Nome completo</label><br>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </p>
+
+          <p>
+            <label for="email">E-mail</label><br>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </p>
+
+          <p>
+            <label for="assunto">Assunto</label><br>
+            <select id="assunto" name="assunto">
+              <option value="voluntariado">Quero ser voluntário(a)</option>
+              <option value="oficinas">Oficinas</option>
+              <option value="parcerias">Parcerias</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="mensagem">Mensagem</label><br>
+            <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+          </p>
+
+          <p>
+            <input id="aceite" name="aceite" type="checkbox">
+            <label for="aceite">Concordo em receber novidades por e-mail</label>
+          </p>
+        </fieldset>
+
+        <button type="submit" class="botao">Enviar mensagem</button>
+        <button type="reset" class="botao botao-secundario">Limpar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Vida Verde. Página de prática de CSS.</p>
+    <p><a href="#topo">Voltar ao topo</a></p>
+  </footer>
+
+</body>
+</html>
