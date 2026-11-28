@@ -5,12 +5,32 @@ body {
     font-weight: 500;
 }
 nav a {
-    text-decoration: none;
+    text-decoration: underline;
     padding: 30px 20px 30px;
     color: #212121;
 }
 a.logo {
     font-weight: 700;
     font-size: 1.5rem;
+    color: #228B22;
 }
 
+[href^="https"] {
+    color: blue;
+}
+
+[href$=".pdf"] {color: blue;}
+
+.hero {
+   text-align: center;
+   padding: 30px 30px;
+   background-image: linear-gradient(to right, #618b61, #228b22);
+   background-size: cover;
+   min-height: 20px;
+}
+
+.hero .botao {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color:aliceblue;
+}
