@@ -1,0 +1,9 @@
+/* Exercício 1.1 */
+#aviso {color: grey}
+
+/* Exercício 1.2 */
+nav a {font-weight: 700;}
+li:first-child {color: blueviolet;}
+[target="_blank"] {text-decoration: overline;}
+h2 + p {font-size: 1.5rem;}
+p:not(.destaque) {font-size: 1rem;}
